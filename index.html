@@ -974,7 +974,7 @@ const svg=()=>{
  SITES.map(([n,a,o],i)=>{const [x,y]=P(a,o);return `<g data-k="site" class="hit" data-n="${n}" data-q="${SQ[i]}" data-la="${a}" data-lo="${o}" tabindex="0" role="button" aria-label="${n} 지도 열기"><circle cx="${x}" cy="${y}" r="12" fill="transparent"/><circle cx="${x}" cy="${y}" r="9" fill="var(--pink)"/><text x="${x}" y="${+y+4}" text-anchor="middle" class="sn">${i+1}</text></g>`}).join('')+
  `<text x="8" y="${+P(37.4972,127.08)[1]-10}" class="st2" style="fill:#2f8fd8">← 학여울·삼성·신사</text>`+`<text x="${W-10}" y="${H-12}" text-anchor="end" class="mt" fill="var(--mute)" style="font-size:16px">개략도 · 실제 축척·선형과 다름</text></svg>`;
 };
-const legend=()=>`<div class="mlg">${[['build','공사 중','긴 점선'],['plan','계획','짧은 점선'],['site','개발 부지','분홍 번호']].map(([k,t,d])=>`<label class="tg"><input type="checkbox" data-mk="${k}" checked> ${t} <small>(${d})</small></label>`).join('')}</div>`+
+const legend=()=>`<div class="mlg">${[['build','공사 중','긴 점선'],['plan','계획','짧은 점선']].map(([k,t,d])=>`<label class="tg"><input type="checkbox" data-mk="${k}" checked> ${t} <small>(${d})</small></label>`).join('')}</div>`+
  `<ul class="mlist">${LINES.filter(l=>!l.hide&&l.k!=='run').map(l=>`<li><svg width="38" height="10" aria-hidden="true"><line x1="2" y1="5" x2="36" y2="5" stroke="${l.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash[l.k]?(l.k==='build'?'9 4':'3 5'):''}"/></svg><span><b>${l.n}</b>${l.sch&&l.sch!=='운행 중'?`<small class="lsc">${l.sch.split('|').join(' → ')}</small>`:''}</span></li>`).join('')}</ul>`+
  `<ol class="mlist sites">${SITES.map((s,i)=>`<li>${s[0]} · ${mlinks(s[0],SQ[i],s[1],s[2])}</li>`).join('')}</ol>`;
 return {svg,legend,mlinks,S,LINES:LINES.filter(l=>l.k!=='run'),SITES,SQ,dash};
