@@ -771,6 +771,11 @@ h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
 .lsch ol{margin:6px 0 0;padding-left:20px;color:var(--ink)}.lsch li{margin:2px 0}.lsch li:last-child{font-weight:700}
 .mlist li{align-items:flex-start}.mlist li svg{flex:none;margin-top:7px}.lsc{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .mlist{grid-template-columns:minmax(0,1fr)!important}
+.kst{display:flex;align-items:center;gap:4px;transform:translateX(-6px);cursor:pointer;font:500 13px "IBM Plex Sans KR",sans-serif;color:#17181c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.kst i{width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #222;box-sizing:border-box;flex:none}
+.kst.big{font:800 17px "Gothic A1",sans-serif;color:#d6135f;transform:translateX(-9px)}.kst.big i{width:18px;height:18px;border:4px solid #d6135f}
+#lmap.far .kst.minor span{display:none}
+.ksite{width:24px;height:24px;border-radius:50%;background:#d6135f;color:#fff;display:grid;place-items:center;font:700 13px sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(214,19,95,.25)}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:600px){
  .st2{font-size:25px;stroke-width:7px}.minor{display:none}.sb{font-size:34px}.mt{font-size:28px}.sn{font-size:14px}
@@ -785,6 +790,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
 @media(prefers-reduced-motion:no-preference){.dayinfo{animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}}}
 </style>
 <script src="leaflet.js"></script>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=c9ef21e3d6144a91898b0d7e67a4d863&autoload=false"></script>
 </head>
 <body>
 <div class="wrap">
@@ -977,7 +983,7 @@ const kpis=`<div class="kpis"><div class="box kpi"><b>약 8조 원</b><span>HMG 
 const intro={blk:'LH 쪽 1·2·3블록은 모두 시공사가 정해졌고 2030년 말 준공이 목표입니다. SH 환승센터만 사업자가 없습니다.',trn:'트램은 거의 다 지었지만 개통이 2027년 이후로 밀렸고, 위례신사선은 아직 계획 단계입니다.',rum:'떠도는 이야기를 기사로 확인한 결과입니다.',trk:'새 소식이 나오면 바로 반영할 항목들입니다.'};
 document.getElementById('tabs').innerHTML=TABS.map(([k,v])=>`<button type="button" role="tab" id="tab-${k}" aria-controls="p-${k}" data-k="${k}">${v}</button>`).join('');
 document.getElementById('panels').innerHTML=TABS.map(([k])=>`<section role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden>`+
- (k==='map'?`<p class="note" style="margin:0">복정역 주변 운행 노선과 공사·계획 노선을 한 장에 그렸습니다. 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역이나 분홍 번호를 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. 회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</p>`:(k==='gantt'?`${kpis}<h2>착공부터 준공까지 (빨간 선이 오늘)</h2><div class="box gantt" id="gantt"></div><p class="note">분홍은 공사 기간, 노랑은 주거 단지, 초록은 철도 공사(위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어감), 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
+ (k==='map'?`<p class="note" style="margin:0">복정역 주변 운행 노선과 공사·계획 노선을 한 장에 그렸습니다. 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역이나 분홍 번호를 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note" id="mapNote2">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. <span id="mapNote">회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</span></p>`:(k==='gantt'?`${kpis}<h2>착공부터 준공까지 (빨간 선이 오늘)</h2><div class="box gantt" id="gantt"></div><p class="note">분홍은 공사 기간, 노랑은 주거 단지, 초록은 철도 공사(위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어감), 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
  :`<p class="note" style="margin:0">${intro[k]}</p><div class="cards">${items.filter(i=>i.g===k).map(card).join('')}</div>`))+'</section>').join('');
 let cur='map';try{const s=localStorage.getItem('bj-tab3');if(s&&TABS.some(t=>t[0]===s))cur=s}catch(e){}
 const show=k=>{cur=k;TABS.forEach(([t])=>{document.getElementById('tab-'+t).setAttribute('aria-selected',t===k);document.getElementById('p-'+t).hidden=t!==k;});try{localStorage.setItem('bj-tab3',k)}catch(e){}if(k==='gantt')draw();if(k==='map')setTimeout(initMap,0);};
@@ -985,7 +991,23 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
 const pickSet=(n,q,la,lo)=>{document.getElementById('mPick').innerHTML=`<b>${esc(n)}</b><span class="mbtn">${MAP.mlinks(n,q,la,lo).replace(/<a /g,'<a class="mb" ')}</span>`;};
 const lineSet=l=>{document.getElementById('mPick').innerHTML=`<div class="lsch"><b style="color:${l.c}">${esc(l.n)}</b><ol>${(l.sch||'').split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;};
 let LM=null;const LG={};
+let KM=null;const KG={run:[],build:[],plan:[],site:[]};
+const initKakao=()=>{
+ const el=document.getElementById('lmap');const K=kakao.maps;
+ KM=new K.Map(el,{center:new K.LatLng(37.468,127.135),level:6});
+ KM.addControl(new K.ZoomControl(),K.ControlPosition.RIGHT);
+ const pt=x=>{const q=typeof x==='string'?MAP.S[x]:x;return new K.LatLng(q[0],q[1])};
+ MAP.LINES.forEach(l=>{const pl=new K.Polyline({map:KM,path:l.p.map(pt),strokeWeight:l.k==='run'?6:5,strokeColor:l.c,strokeOpacity:.95,strokeStyle:l.k==='run'?'solid':l.k==='build'?'longdash':'shortdot'});K.event.addListener(pl,'click',()=>lineSet(l));KG[l.k].push(pl);});
+ const used=new Set();MAP.LINES.forEach(l=>l.p.forEach(x=>{if(typeof x==='string')used.add(x)}));
+ [...used].forEach(n=>{const [la,lo]=MAP.S[n];const d=document.createElement('div');d.className='kst'+(n==='복정'?' big':'')+(['석촌','송파','개롱','거여','신흥','수진','태평','경찰병원'].includes(n)?' minor':'');d.innerHTML=`<i></i><span>${esc(n)}</span>`;d.onclick=()=>pickSet(n+'역',n+'역',la,lo);
+  KG.run.push(new K.CustomOverlay({map:KM,position:new K.LatLng(la,lo),content:d,xAnchor:0,yAnchor:.5,zIndex:3}));});
+ MAP.SITES.forEach(([n,la,lo],i)=>{const d=document.createElement('div');d.className='ksite';d.title=n;d.textContent=i+1;d.onclick=()=>pickSet(n,MAP.SQ[i],la,lo);KG.site.push(new K.CustomOverlay({map:KM,position:new K.LatLng(la,lo),content:d,zIndex:4}));});
+ const zl=()=>el.classList.toggle('far',KM.getLevel()>6);K.event.addListener(KM,'zoom_changed',zl);zl();
+ const nt=document.getElementById('mapNote');if(nt)nt.textContent='배경 지도: 카카오맵. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다.';
+};
 const initMap=()=>{
+ if(KM){KM.relayout();return;}
+ if(window.kakao&&kakao.maps&&kakao.maps.load){const el=document.getElementById('lmap');if(!el||!el.clientWidth)return;KM=1;kakao.maps.load(initKakao);return;}
  if(LM||typeof L==='undefined'){if(LM)LM.invalidateSize();return;}
  const el=document.getElementById('lmap');if(!el||!el.clientWidth)return;
  LM=L.map(el,{zoomControl:true,attributionControl:true,minZoom:11,maxZoom:17,zoomSnap:.5,maxBounds:[[37.33,126.98],[37.58,127.32]]}).setView([37.468,127.135],13);
@@ -1006,7 +1028,7 @@ const initMap=()=>{
   m.bindTooltip(esc(n),{direction:'top',offset:[0,-10]});m.on('click',()=>pickSet(n,MAP.SQ[i],la,lo));});
  const zl=()=>el.classList.toggle('far',LM.getZoom()<13);LM.on('zoomend',zl);zl();
 };
-document.getElementById('panels').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k||!LM)return;e.target.checked?LG[k].addTo(LM):LM.removeLayer(LG[k]);});
+document.getElementById('panels').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k)return;if(KM&&KM!==1){KG[k].forEach(o=>o.setMap(e.target.checked?KM:null));return;}if(!LM)return;e.target.checked?LG[k].addTo(LM):LM.removeLayer(LG[k]);});
 document.getElementById('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.findIndex(t=>t[0]===cur),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];show(n);document.getElementById('tab-'+n).focus();});
 
 /* 전체 일정표 */
