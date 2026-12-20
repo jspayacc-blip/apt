@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>복정역 호재 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gothic+A1:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -672,27 +672,27 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* VOICE: 동네 소식지처럼 차분하고 정확하게. 사실과 추정을 나눠 적는다.
    IDEA: 엔씨 일정 달력과 같은 틀. 위에 다음 일정 D-day, 월별 달력, 아래 세부 탭.
    PICTURE: 날짜 칸에 일정 막대가 붙는 달력. 날짜를 누르면 그날 일정이 아래 펼쳐짐.
-   COLOUR and TYPE: 8호선 분홍 #d6135f 주색, 노랑은 주거, 초록은 교통, 회색은 지난 일. IBM Plex Sans KR.
+   COLOUR and TYPE: 클로드 사이트처럼 크림 바탕(#faf9f5)과 테라코타 #c15f3c 주색, 흙빛 노랑·초록. 제목은 Noto Serif KR, 본문 IBM Plex Sans KR.
    LAYOUT: 한 열 860px. 휴대폰에서는 달력 칸 안 글자를 점으로 줄인다. */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f7f9,#111317);--sf:light-dark(#fff,#1a1c21);--ink:light-dark(#17181c,#eceef2);--mute:light-dark(#5f6470,#9fa4ae);--line:light-dark(#e3e5ea,#2b2e35);
---pink:light-dark(#d6135f,#ff5a98);--pinks:light-dark(#fde8f0,#3d1726);
---yel:light-dark(#9a6400,#f5b83d);--yels:light-dark(#fdf1d8,#3a2c10);
---grn:light-dark(#1d7a4f,#6fd3a0);--grns:light-dark(#e3f3ea,#173327);
---red:light-dark(#b3261e,#ff8a80);--reds:light-dark(#fbe5e3,#3d1c1a);
---gry:light-dark(#6b707a,#a0a5ae);--grys:light-dark(#eceef1,#262930)}
+--bg:light-dark(#faf9f5,#262624);--sf:light-dark(#fffefb,#30302e);--ink:light-dark(#141413,#f3f1ea);--mute:light-dark(#6b6a63,#a8a69d);--line:light-dark(#e6e3d8,#3f3e3a);
+--pink:light-dark(#c15f3c,#d97757);--pinks:light-dark(#f6e8df,#47302a);
+--yel:light-dark(#8a6418,#dcb260);--yels:light-dark(#f5eedc,#3c3424);
+--grn:light-dark(#4a7350,#93c09a);--grns:light-dark(#e8eee2,#2c382c);
+--red:light-dark(#a3391f,#e5927c);--reds:light-dark(#f6e4dc,#44271f);
+--gry:light-dark(#7a786f,#a19f96);--grys:light-dark(#efede5,#3a3936)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;padding:20px max(14px,4vw) 48px;overflow-x:clip;word-break:keep-all}
 a{color:var(--pink)}
 .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-top:6px solid var(--pink);padding-top:14px}
-h1{font:800 clamp(24px,4vw,32px)/1.15 "Gothic A1",sans-serif;margin:0;letter-spacing:-.02em}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:1px solid var(--line);padding:6px 0 14px}
+h1{font:500 clamp(24px,4vw,32px)/1.15 "Noto Serif KR",Georgia,serif;margin:0;letter-spacing:-.02em}
 .asof{color:var(--mute);font-size:13px}
-.box{background:var(--sf);border:1px solid var(--line);border-radius:12px}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:10px}
 .next{padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center}
-.next .dd{font:800 30px/1 "Gothic A1",sans-serif;color:var(--pink);grid-row:span 2;white-space:nowrap}
+.next .dd{font:600 30px/1 "Noto Serif KR",Georgia,serif;color:var(--pink);grid-row:span 2;white-space:nowrap}
 .next .lbl{font-size:13px;color:var(--mute)}
 .next .what{font-weight:700}
 .cal{padding:12px}
@@ -716,7 +716,7 @@ h1{font:800 clamp(24px,4vw,32px)/1.15 "Gothic A1",sans-serif;margin:0;letter-spa
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.legend .ev{font-size:12px}
 .dayinfo{margin-top:12px}
 .dayinfo h3{font-size:15px;margin:0 0 8px}
-ul.list{list-style:none;margin:0;padding:0;background:var(--sf);border:1px solid var(--line);border-radius:12px}
+ul.list{list-style:none;margin:0;padding:0;background:var(--sf);border:1px solid var(--line);border-radius:10px}
 ul.list li{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:4px 12px;padding:11px 14px;border-top:1px solid var(--line)}
 ul.list li:first-child{border-top:0}
 .date{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -727,13 +727,13 @@ nav button{flex:none;font:inherit;background:none;border:0;min-height:44px;paddi
 nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--pink)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 section{display:flex;flex-direction:column;gap:14px}
-h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
+h2{font:500 17px/1.4 "Noto Serif KR",Georgia,serif;margin:8px 0 0;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kpi{padding:12px 14px}.kpi b{display:block;font:800 clamp(20px,3vw,26px)/1.15 "Gothic A1",sans-serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.kpi{padding:12px 14px}.kpi b{display:block;font:600 clamp(20px,3vw,26px)/1.15 "Noto Serif KR",Georgia,serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .card{padding:16px 16px 12px;display:flex;flex-direction:column}
 .card h3{font-size:17px;line-height:1.35;margin:6px 0 0}
-.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;color:#fff;background:var(--pink);white-space:nowrap}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;color:#fff;background:var(--pink);white-space:nowrap}
 .st.wait{background:var(--yel);color:var(--sf)}.st.stop{background:var(--red);color:var(--sf)}.st.plan{background:var(--gry);color:var(--sf)}.st.rumor{background:none;color:var(--red);border:1.5px solid var(--red)}.st.watch{background:none;color:var(--ink);border:1.5px solid var(--gry)}
 .card ul{margin:8px 0;padding-left:18px}.card li{margin:3px 0}
 .note{font-size:14px;color:var(--mute)}
@@ -747,13 +747,13 @@ h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
 .row .nm{font-weight:500;font-size:14px;line-height:1.3;padding:6px 8px 6px 0}.row .nm small{display:block;color:var(--mute);font-weight:400;font-size:12px}
 .track{position:relative;height:50px}
 .gl{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
-.bar{position:absolute;top:16px;height:14px;border-radius:7px;background:var(--pink)}.bar.y{background:var(--yel)}.bar.g{background:var(--grn)}
+.bar{position:absolute;top:16px;height:12px;border-radius:3px;background:var(--pink)}.bar.y{background:var(--yel)}.bar.g{background:var(--grn)}
 .bar.dash{background:repeating-linear-gradient(90deg,var(--gry) 0 6px,transparent 6px 10px)}
 .tag{position:absolute;top:32px;font-size:11px;color:var(--mute);white-space:nowrap;transform:translateX(-50%)}.tag.r{transform:translateX(-100%)}.tag.l{transform:none}
 .bar.est{opacity:.45;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)!important}
 .row.ph{padding-bottom:6px}
 .steps{grid-column:1/-1;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 6px;font-size:12px}
-.steps li{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--line);border-radius:12px;color:var(--mute);background:var(--sf)}
+.steps li{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--mute);background:var(--sf)}
 .steps li i{width:8px;height:8px;border-radius:50%;flex:none}
 .steps li.ok{color:var(--mute);text-decoration:none;opacity:.8}
 .steps li.cur{color:var(--ink);font-weight:600;border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
@@ -762,8 +762,8 @@ h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
 .now{position:absolute;top:0;bottom:0;border-left:2px solid var(--red);z-index:2}
 .mapbox{padding:0;overflow:hidden}
 .mt{font:700 22px "IBM Plex Sans KR",sans-serif}.st2{font:500 17px "IBM Plex Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sf);stroke-width:5px}
-.sb{font:800 24px "Gothic A1",sans-serif;fill:var(--pink);paint-order:stroke;stroke:var(--sf);stroke-width:6px}.sn{font:700 12px sans-serif;fill:#fff}
-.mlg{display:flex;flex-wrap:wrap;gap:6px 10px}.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--sf);cursor:pointer}.tg input{width:18px;height:18px;accent-color:var(--pink)}.tg small{color:var(--mute)}
+.sb{font:600 24px "Noto Serif KR",Georgia,serif;fill:var(--pink);paint-order:stroke;stroke:var(--sf);stroke-width:6px}.sn{font:700 12px sans-serif;fill:#fff}
+.mlg{display:flex;flex-wrap:wrap;gap:6px 10px}.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--sf);cursor:pointer}.tg input{width:18px;height:18px;accent-color:var(--pink)}.tg small{color:var(--mute)}
 .mlist{margin:0;padding:12px 16px;list-style:none;background:var(--sf);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 16px;font-size:14px}.mlist li{display:flex;align-items:center;gap:8px}.mlist.sites{list-style:decimal inside;display:block}.mlist.sites li{display:list-item}
 .hit{cursor:pointer}.hit:focus{outline:none}.hit:focus-visible circle:nth-child(2),.hit:hover circle:nth-child(2){stroke:var(--pink)}
 .mpick{padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--mute)}.mpick b{color:var(--ink);font-size:16px}.mbtn{display:flex;gap:8px}
@@ -771,7 +771,7 @@ h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
 #lmap{height:min(72vh,620px);background:var(--bg);border-radius:12px;font:14px "IBM Plex Sans KR",sans-serif}
 .leaflet-container{background:var(--bg)}
 .st-l{background:none;border:0;box-shadow:none;padding:0 2px;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--ink);text-shadow:0 0 3px var(--sf),0 0 3px var(--sf),0 0 3px var(--sf)}.st-l::before{display:none}
-.st-l.big{font:800 17px "Gothic A1",sans-serif;color:var(--pink)}
+.st-l.big{font:600 17px "Noto Serif KR",Georgia,serif;color:var(--pink)}
 #lmap.far .st-l:not(.big){display:none}
 .gu-l{font:700 15px "IBM Plex Sans KR",sans-serif;color:var(--mute);white-space:nowrap;transform:translate(-50%,-50%);opacity:.8}
 .site-l{background:var(--pink);color:#fff;border-radius:50%;display:grid;place-items:center;font:700 13px sans-serif;box-shadow:0 0 0 6px color-mix(in srgb,var(--pink) 25%,transparent)}
@@ -781,9 +781,9 @@ h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
 .mlist{grid-template-columns:minmax(0,1fr)!important}
 .kst{display:flex;align-items:center;gap:4px;transform:translateX(-6px);cursor:pointer;font:500 13px "IBM Plex Sans KR",sans-serif;color:#17181c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .kst i{width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #222;box-sizing:border-box;flex:none}
-.kst.big{font:800 17px "Gothic A1",sans-serif;color:#d6135f;transform:translateX(-9px)}.kst.big i{width:18px;height:18px;border:4px solid #d6135f}
+.kst.big{font:600 17px "Noto Serif KR",Georgia,serif;color:#c15f3c;transform:translateX(-9px)}.kst.big i{width:18px;height:18px;border:4px solid #c15f3c}
 #lmap.far .kst.minor span{display:none}
-.ksite{width:24px;height:24px;border-radius:50%;background:#d6135f;color:#fff;display:grid;place-items:center;font:700 13px sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(214,19,95,.25)}
+.ksite{width:24px;height:24px;border-radius:50%;background:#c15f3c;color:#fff;display:grid;place-items:center;font:700 13px sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(193,95,60,.25)}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:600px){
  .st2{font-size:25px;stroke-width:7px}.minor{display:none}.sb{font-size:34px}.mt{font-size:28px}.sn{font-size:14px}
@@ -911,7 +911,7 @@ const renderCal=()=>{
 const renderDay=()=>{
  const box=document.getElementById('dayInfo');
  if(sel){const [,m,d]=sel.split('-');box.innerHTML=`<h3>${+m}월 ${+d}일${sel===TODAY?' (오늘)':''}</h3><ul class="list">${EV.filter(e=>e.d===sel).map(liOf).join('')}</ul>`;return;}
- const [y,m]=MONTHS[mi].split('-');const evs=EV.filter(e=>ym(e)===MONTHS[mi]);
+ const [y,m]=MONTHS[mi].split('-');const evs=EV.filter(e=>ym(e)===MONTHS[mi]).sort((a,b)=>(a.d||a.m+'-99').localeCompare(b.d||b.m+'-99'));
  box.innerHTML=`<h3>${y}년 ${+m}월 일정 ${evs.length}건</h3>`+(evs.length?`<ul class="list">${evs.map(liOf).join('')}</ul>`:'<p class="note" style="margin:0">이달에는 확인된 일정이 없어요. ›를 눌러 다음 일정으로 넘어가 보세요.</p>');
 };
 document.getElementById('prevM').onclick=()=>{if(mi>0){mi--;sel=null;renderCal();}};
@@ -1030,7 +1030,7 @@ const initMap=()=>{
  MAP.LINES.forEach(l=>{L.polyline(l.p.map(pt),{color:l.c,weight:l.k==='run'?6:5,opacity:.95,dashArray:MAP.dash[l.k]?(l.k==='build'?'12 7':'4 8'):null,lineCap:'round',lineJoin:'round'}).bindTooltip(`<b>${esc(l.n)}</b><br>${esc((l.sch||'').split('|').slice(-1)[0])}`,{sticky:true}).on('click',()=>lineSet(l)).addTo(LG[l.k]);});
  const used=new Set(['복정']);MAP.LINES.forEach(l=>l.p.forEach(x=>{if(typeof x==='string')used.add(x)}));
  [...used].forEach(n=>{const [la,lo]=MAP.S[n];const big=n==='복정';
-  const m=L.circleMarker([la,lo],{radius:big?9:5,color:big?'#d6135f':'#222',weight:big?4:2.5,fillColor:'#fff',fillOpacity:1}).addTo(LG.run);
+  const m=L.circleMarker([la,lo],{radius:big?9:5,color:big?'#c15f3c':'#222',weight:big?4:2.5,fillColor:'#fff',fillOpacity:1}).addTo(LG.run);
   m.bindTooltip(esc(n),{permanent:true,direction:['신문정','수서','탄천'].includes(n)?'left':'right',offset:[['신문정','수서','탄천'].includes(n)?-6:6,0],className:big?'st-l big':'st-l'});
   m.on('click',()=>pickSet(n+'역',n+'역',la,lo));});
  MAP.SITES.forEach(([n,la,lo],i)=>{const m=L.marker([la,lo],{icon:L.divIcon({className:'site-l',html:String(i+1),iconSize:[24,24]}),title:n,keyboard:true}).addTo(LG.site);
