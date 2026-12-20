@@ -750,6 +750,14 @@ h2{font-size:15px;margin:6px 0 0;color:var(--mute);font-weight:500}
 .bar{position:absolute;top:16px;height:14px;border-radius:7px;background:var(--pink)}.bar.y{background:var(--yel)}.bar.g{background:var(--grn)}
 .bar.dash{background:repeating-linear-gradient(90deg,var(--gry) 0 6px,transparent 6px 10px)}
 .tag{position:absolute;top:32px;font-size:11px;color:var(--mute);white-space:nowrap;transform:translateX(-50%)}.tag.r{transform:translateX(-100%)}.tag.l{transform:none}
+.bar.est{opacity:.45;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)!important}
+.row.ph{padding-bottom:6px}
+.steps{grid-column:1/-1;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 6px;font-size:12px}
+.steps li{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--line);border-radius:12px;color:var(--mute);background:var(--sf)}
+.steps li i{width:8px;height:8px;border-radius:50%;flex:none}
+.steps li.ok{color:var(--mute);text-decoration:none;opacity:.8}
+.steps li.cur{color:var(--ink);font-weight:600;border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.phlg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 10px}.phlg span{display:inline-flex;align-items:center;gap:6px}.phlg i{width:18px;height:10px;border-radius:5px;display:inline-block}
 .none{position:absolute;top:14px;left:4px;font-size:13px;color:var(--red);white-space:nowrap}
 .now{position:absolute;top:0;bottom:0;border-left:2px solid var(--red);z-index:2}
 .mapbox{padding:0;overflow:hidden}
@@ -978,12 +986,13 @@ const legend=()=>`<div class="mlg">${[['build','공사 중','긴 점선'],['plan
  `<ul class="mlist">${LINES.filter(l=>!l.hide&&l.k!=='run').map(l=>`<li><svg width="38" height="10" aria-hidden="true"><line x1="2" y1="5" x2="36" y2="5" stroke="${l.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash[l.k]?(l.k==='build'?'9 4':'3 5'):''}"/></svg><span><b>${l.n}</b>${l.sch&&l.sch!=='운행 중'?`<small class="lsc">${l.sch.split('|').join(' → ')}</small>`:''}</span></li>`).join('')}</ul>`;
 return {svg,legend,mlinks,S,LINES:LINES.filter(l=>l.k!=='run'),SITES:[],SQ,dash};
 })();
+const PH={plan:['계획·예타','#8a96a8'],bid:['사업자·시공사 선정','#7b3fbf'],env:['설계·환경평가·인허가','#e08a1e'],build:['공사','#1d9e5a'],test:['시운전·안전점검','#1b9aaa']};
 const TABS=[['map','노선도'],['blk','블록별'],['trn','교통·호재'],['rum','소문 확인'],['trk','추적 중'],['gantt','전체 일정표']];
 const kpis=`<div class="kpis"><div class="box kpi"><b>약 8조 원</b><span>HMG 퓨처 콤플렉스 총사업비</span></div><div class="box kpi"><b>1,393실</b><span>3블록 오피스텔</span></div><div class="box kpi"><b>97%</b><span>위례선 트램 공정률</span></div><div class="box kpi"><b>약 3,300명</b><span>포스코 글로벌센터 상시 근무</span></div></div>`;
 const intro={blk:'LH 쪽 1·2·3블록은 모두 시공사가 정해졌고 2030년 말 준공이 목표입니다. SH 환승센터만 사업자가 없습니다.',trn:'트램은 거의 다 지었지만 개통이 2027년 이후로 밀렸고, 위례신사선은 아직 계획 단계입니다.',rum:'떠도는 이야기를 기사로 확인한 결과입니다.',trk:'새 소식이 나오면 바로 반영할 항목들입니다.'};
 document.getElementById('tabs').innerHTML=TABS.map(([k,v])=>`<button type="button" role="tab" id="tab-${k}" aria-controls="p-${k}" data-k="${k}">${v}</button>`).join('');
 document.getElementById('panels').innerHTML=TABS.map(([k])=>`<section role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden>`+
- (k==='map'?`<p class="note" style="margin:0">복정역 주변 공사·계획 중인 노선만 그렸습니다(이미 운행 중인 노선은 뺐어요). 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역을 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note" id="mapNote2">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. <span id="mapNote">회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</span></p>`:(k==='gantt'?`${kpis}<h2>착공부터 준공까지 (빨간 선이 오늘)</h2><div class="box gantt" id="gantt"></div><p class="note">분홍은 공사 기간, 노랑은 주거 단지, 초록은 철도 공사(위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어감), 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
+ (k==='map'?`<p class="note" style="margin:0">복정역 주변 공사·계획 중인 노선만 그렸습니다(이미 운행 중인 노선은 뺐어요). 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역을 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note" id="mapNote2">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. <span id="mapNote">회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</span></p>`:(k==='gantt'?`${kpis}<h2>교통 사업 절차 (빨간 선이 오늘)</h2><div class="phlg">${Object.values(PH).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i style="background:#8a96a8;opacity:.45"></i>흐린 칸 = 예상</span></div><div class="box gantt" id="gantt2"></div><p class="note">막대 아래 칸은 거쳐야 하는 절차를 순서대로 적은 것입니다. ✓는 끝난 절차, 테두리 칸은 지금 진행 중인 절차입니다. 흐린 막대는 발표된 목표나 보통 걸리는 기간으로 어림잡은 구간이에요. 위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어갑니다.</p><h2>단지·건물 착공부터 준공까지</h2><div class="box gantt" id="gantt"></div><p class="note">분홍은 공사 기간, 노랑은 주거 단지, 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
  :`<p class="note" style="margin:0">${intro[k]}</p><div class="cards">${items.filter(i=>i.g===k).map(card).join('')}</div>`))+'</section>').join('');
 let cur='map';try{const s=localStorage.getItem('bj-tab3');if(s&&TABS.some(t=>t[0]===s))cur=s}catch(e){}
 const show=k=>{cur=k;TABS.forEach(([t])=>{document.getElementById('tab-'+t).setAttribute('aria-selected',t===k);document.getElementById('p-'+t).hidden=t!==k;});try{localStorage.setItem('bj-tab3',k)}catch(e){}if(k==='gantt')draw();if(k==='map')setTimeout(initMap,0);};
@@ -1039,18 +1048,30 @@ const rows=[
  {n:'오피스텔·지식산업센터',s:'1블록',b:[[mm(2026,10),mm(2030,12),'']],d:[[mm(2030,12),'2030.12','r']]},
  {n:'포스코 글로벌센터',s:'위례 창곡동',b:[[mm(2025,11),mm(2030,12),'']],d:[[mm(2025,11),'2025.11 기공','l']]},
  {n:'복정역 에피트',s:'315가구',b:[[mm(2025,11),mm(2028,4),'y']],d:[[mm(2028,4),'2028.4 입주']]},
- {n:'위례선 트램',s:'마천~복정·남위례',b:[[mm(2025,1),mm(2026,12),'g'],[mm(2026,12),mm(2027,6),'dash']],d:[[mm(2027,6),'상반기 개통일 발표','l']]},
- {n:'위례과천선',s:'2029 착공 목표',b:[[mm(2026,12),mm(2029,1),'dash'],[mm(2029,1),100,'g']],d:[[mm(2029,1),'2029 착공 목표']]},
- {n:'남위례역 남측역사',s:'LH · 700일',b:[[mm(2027,2),mm(2028,12),'dash']],d:[[mm(2028,12),'2028말 예상','r']]},
  {n:'복정역 환승센터',s:'SH',none:'일정 없음 (재공모 유찰)'}
 ];
 const yrs=[2025,2026,2027,2028,2029,2030,2031];
-const draw=()=>{const g=document.getElementById('gantt');if(!g||!g.clientWidth)return;const sh=g.clientWidth<520;
+const rows2=[
+ {n:'위례선 트램',s:'마천~복정·남위례',b:[[mm(2025,1),mm(2026,12),'build'],[mm(2026,12),mm(2027,3),'test'],[mm(2027,3),mm(2027,7),'test',1]],d:[[mm(2027,7),'2027 상반기 개통일 발표','l']],
+  st:[['공사 (공정 97%)','build',1],['시운전·안전진단 (2027.3 완료 목표)','test',2],['개통일 확정 발표 (2027 상반기)','test'],['개통','test']]},
+ {n:'남위례역 남측역사',s:'LH · 공사 700일',b:[[mm(2026,11),mm(2027,2),'bid'],[mm(2027,2),mm(2028,12),'build',1]],d:[[mm(2028,12),'2028말 완공 추정','r']],
+  st:[['입찰공고 2026.11','bid',1],['개찰 2026.12.9','bid',1],['심사·시공사 선정 (2027.1 예상)','bid',2],['공사 700일','build'],['완공 2028말 (추정)','build']]},
+ {n:'위례과천선',s:'민자 · 2034 개통 목표',b:[[mm(2025,1),mm(2026,12),'plan'],[mm(2026,12),mm(2028,7),'bid'],[mm(2028,7),mm(2029,3),'env',1],[mm(2029,3),100,'build',1]],d:[[mm(2029,3),'2029 착공 목표','l']],
+  st:[['민자적격성 통과 2024.11','plan',1],['민투심 통과 2026.12.18','plan',1],['제3자 제안공고 2026.12.28 (잠정)','bid',2],['사업신청 마감 2027.4경','bid'],['우선협상대상자 2027 2분기','bid'],['실시협약 2028 2분기','bid'],['실시설계·환경영향평가','env'],['실시계획 승인','env'],['착공 2029 목표','build'],['개통 2034 목표','build']]},
+ {n:'위례신사선',s:'재정사업 · 14.8km',b:[[mm(2025,1),mm(2026,3),'plan'],[mm(2026,3),mm(2027,12),'plan',1]],d:[[mm(2027,12),'이후 일정 미발표','l']],
+  st:[['신속예타 통과 2026.3.10','plan',1],['기본계획 수립','plan',2],['기본·실시설계','env'],['환경영향평가','env'],['사업계획 승인','env'],['시공사 선정','bid'],['착공 (미발표)','build']]},
+ {n:'위례~삼동선',s:'예타 일시 중단',b:[[mm(2025,1),mm(2026,7),'plan'],[mm(2026,7),mm(2027,12),'plan',1]],d:[[mm(2026,7),'2026.7 예타 중단','l']],
+  st:[['예타 대상 선정 2024.1','plan',1],['예타 조사 (2026.7 일시 중단)','plan',2],['예타 결과 (2027 이후)','plan'],['기본계획','plan'],['설계·환경영향평가','env'],['착공','build']]},
+ {n:'8호선 판교 연장',s:'모란~판교 3.8km',b:[[mm(2026,3),mm(2027,4),'plan']],d:[[mm(2027,4),'2027.4 예타 기한','l']],
+  st:[['예타 대상 재선정 2026.3','plan',1],['예타 조사 (기한 2027.4)','plan',2],['기본계획','plan'],['설계·환경영향평가','env'],['착공','build']]}
+];
+const draw=()=>{[['gantt',rows],['gantt2',rows2]].forEach(([id,R])=>{const g=document.getElementById(id);if(!g||!g.clientWidth)return;const sh=g.clientWidth<520;
  const gl=yrs.map(y=>`<i class="gl" style="left:${mm(y,1)}%"></i>`).join('');
  g.innerHTML='<div class="axis"><span class="sp"></span><div class="ticks">'+yrs.slice(0,-1).map(y=>`<span style="left:${mm(y,7)}%">${sh?"'"+String(y).slice(2):y+'년'}</span>`).join('')+'</div></div>'+
- rows.map(r=>`<div class="row"><div class="nm">${r.n}<small>${r.s}</small></div><div class="track">${gl}`+(r.none?`<span class="none">${r.none}</span>`:'')+
-  (r.b||[]).map(([a,b,c])=>`<span class="bar ${c}" style="left:${a}%;width:${b-a}%"></span>`).join('')+
-  (r.d||[]).map(([a,t,c])=>`<span class="tag ${c||''}" style="left:${a}%">${t}</span>`).join('')+`<span class="now" style="left:${TD}%"></span></div></div>`).join('');};
+ R.map(r=>`<div class="row${r.st?' ph':''}"><div class="nm">${r.n}<small>${r.s}</small></div><div class="track">${gl}`+(r.none?`<span class="none">${r.none}</span>`:'')+
+  (r.b||[]).map(([a,b,c,e])=>PH[c]?`<span class="bar${e?' est':''}" title="${PH[c][0]}${e?' (예상)':''}" style="left:${a}%;width:${b-a}%;background:${PH[c][1]}"></span>`:`<span class="bar ${c}" style="left:${a}%;width:${b-a}%"></span>`).join('')+
+  (r.d||[]).map(([a,t,c])=>`<span class="tag ${c||''}" style="left:${a}%">${t}</span>`).join('')+`<span class="now" style="left:${TD}%"></span></div>`+
+  (r.st?`<ol class="steps">${r.st.map(([t,c,k])=>`<li class="${k===1?'ok':k===2?'cur':''}"><i style="background:${PH[c][1]}"></i>${k===1?'✓ ':k===2?'지금 · ':''}${t}</li>`).join('')}</ol>`:'')+`</div>`).join('');});};
 const ro=new ResizeObserver(()=>{if(cur==='gantt')draw();});ro.observe(document.getElementById('panels'));
 show(cur);
 }
