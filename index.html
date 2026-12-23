@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>복정역 호재 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -672,7 +672,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* VOICE: 동네 소식지처럼 차분하고 정확하게. 사실과 추정을 나눠 적는다.
    IDEA: 엔씨 일정 달력과 같은 틀. 위에 다음 일정 D-day, 월별 달력, 아래 세부 탭.
    PICTURE: 날짜 칸에 일정 막대가 붙는 달력. 날짜를 누르면 그날 일정이 아래 펼쳐짐.
-   COLOUR and TYPE: 클로드 사이트처럼 크림 바탕(#faf9f5)과 테라코타 #c15f3c 주색, 흙빛 노랑·초록. 제목은 Noto Serif KR, 본문 IBM Plex Sans KR.
+   COLOUR and TYPE: 클로드 사이트처럼 크림 바탕(#faf9f5)과 테라코타 #c15f3c 주색, 흙빛 노랑·초록. 제목과 본문 모두 IBM Plex Sans KR.
    LAYOUT: 한 열 860px. 휴대폰에서는 달력 칸 안 글자를 점으로 줄인다. */
 :root{color-scheme:light dark;
 --bg:light-dark(#faf9f5,#262624);--sf:light-dark(#fffefb,#30302e);--ink:light-dark(#141413,#f3f1ea);--mute:light-dark(#6b6a63,#a8a69d);--line:light-dark(#e6e3d8,#3f3e3a);
@@ -688,11 +688,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans
 a{color:var(--pink)}
 .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:1px solid var(--line);padding:6px 0 14px}
-h1{font:500 clamp(24px,4vw,32px)/1.15 "Noto Serif KR",Georgia,serif;margin:0;letter-spacing:-.02em}
+h1{font:700 clamp(24px,4vw,32px)/1.15 "IBM Plex Sans KR",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
 .asof{color:var(--mute);font-size:13px}
 .box{background:var(--sf);border:1px solid var(--line);border-radius:10px}
 .next{padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center}
-.next .dd{font:600 30px/1 "Noto Serif KR",Georgia,serif;color:var(--pink);grid-row:span 2;white-space:nowrap}
+.next .dd{font:700 30px/1 "IBM Plex Sans KR",system-ui,sans-serif;color:var(--pink);grid-row:span 2;white-space:nowrap}
 .next .lbl{font-size:13px;color:var(--mute)}
 .next .what{font-weight:700}
 .cal{padding:12px}
@@ -727,9 +727,9 @@ nav button{flex:none;font:inherit;background:none;border:0;min-height:44px;paddi
 nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--pink)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 section{display:flex;flex-direction:column;gap:14px}
-h2{font:500 17px/1.4 "Noto Serif KR",Georgia,serif;margin:8px 0 0;color:var(--ink)}
+h2{font:700 17px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;margin:8px 0 0;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kpi{padding:12px 14px}.kpi b{display:block;font:600 clamp(20px,3vw,26px)/1.15 "Noto Serif KR",Georgia,serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.kpi{padding:12px 14px}.kpi b{display:block;font:700 clamp(20px,3vw,26px)/1.15 "IBM Plex Sans KR",system-ui,sans-serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .card{padding:16px 16px 12px;display:flex;flex-direction:column}
 .card h3{font-size:17px;line-height:1.35;margin:6px 0 0}
@@ -762,7 +762,7 @@ h2{font:500 17px/1.4 "Noto Serif KR",Georgia,serif;margin:8px 0 0;color:var(--in
 .now{position:absolute;top:0;bottom:0;border-left:2px solid var(--red);z-index:2}
 .mapbox{padding:0;overflow:hidden}
 .mt{font:700 22px "IBM Plex Sans KR",sans-serif}.st2{font:500 17px "IBM Plex Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sf);stroke-width:5px}
-.sb{font:600 24px "Noto Serif KR",Georgia,serif;fill:var(--pink);paint-order:stroke;stroke:var(--sf);stroke-width:6px}.sn{font:700 12px sans-serif;fill:#fff}
+.sb{font:700 24px "IBM Plex Sans KR",system-ui,sans-serif;fill:var(--pink);paint-order:stroke;stroke:var(--sf);stroke-width:6px}.sn{font:700 12px sans-serif;fill:#fff}
 .mlg{display:flex;flex-wrap:wrap;gap:6px 10px}.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--sf);cursor:pointer}.tg input{width:18px;height:18px;accent-color:var(--pink)}.tg small{color:var(--mute)}
 .mlist{margin:0;padding:12px 16px;list-style:none;background:var(--sf);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 16px;font-size:14px}.mlist li{display:flex;align-items:center;gap:8px}.mlist.sites{list-style:decimal inside;display:block}.mlist.sites li{display:list-item}
 .hit{cursor:pointer}.hit:focus{outline:none}.hit:focus-visible circle:nth-child(2),.hit:hover circle:nth-child(2){stroke:var(--pink)}
@@ -771,7 +771,7 @@ h2{font:500 17px/1.4 "Noto Serif KR",Georgia,serif;margin:8px 0 0;color:var(--in
 #lmap{height:min(72vh,620px);background:var(--bg);border-radius:12px;font:14px "IBM Plex Sans KR",sans-serif}
 .leaflet-container{background:var(--bg)}
 .st-l{background:none;border:0;box-shadow:none;padding:0 2px;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--ink);text-shadow:0 0 3px var(--sf),0 0 3px var(--sf),0 0 3px var(--sf)}.st-l::before{display:none}
-.st-l.big{font:600 17px "Noto Serif KR",Georgia,serif;color:var(--pink)}
+.st-l.big{font:700 17px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--pink)}
 #lmap.far .st-l:not(.big){display:none}
 .gu-l{font:700 15px "IBM Plex Sans KR",sans-serif;color:var(--mute);white-space:nowrap;transform:translate(-50%,-50%);opacity:.8}
 .site-l{background:var(--pink);color:#fff;border-radius:50%;display:grid;place-items:center;font:700 13px sans-serif;box-shadow:0 0 0 6px color-mix(in srgb,var(--pink) 25%,transparent)}
@@ -781,7 +781,7 @@ h2{font:500 17px/1.4 "Noto Serif KR",Georgia,serif;margin:8px 0 0;color:var(--in
 .mlist{grid-template-columns:minmax(0,1fr)!important}
 .kst{display:flex;align-items:center;gap:4px;transform:translateX(-6px);cursor:pointer;font:500 13px "IBM Plex Sans KR",sans-serif;color:#17181c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .kst i{width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #222;box-sizing:border-box;flex:none}
-.kst.big{font:600 17px "Noto Serif KR",Georgia,serif;color:#c15f3c;transform:translateX(-9px)}.kst.big i{width:18px;height:18px;border:4px solid #c15f3c}
+.kst.big{font:700 17px "IBM Plex Sans KR",system-ui,sans-serif;color:#c15f3c;transform:translateX(-9px)}.kst.big i{width:18px;height:18px;border:4px solid #c15f3c}
 #lmap.far .kst.minor span{display:none}
 .ksite{width:24px;height:24px;border-radius:50%;background:#c15f3c;color:#fff;display:grid;place-items:center;font:700 13px sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(193,95,60,.25)}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:10px}
@@ -802,7 +802,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
 </head>
 <body>
 <div class="wrap">
- <header><h1>복정역 호재 달력</h1><span class="asof">2026년 12월 21일 기준 · 출처는 각 항목 링크</span></header>
+ <header><h1>복정역 호재 달력</h1><span class="asof">2026년 12월 23일 기준 · 출처는 각 항목 링크</span></header>
 
  <div class="box next" id="next"></div>
 
@@ -996,7 +996,7 @@ const kpis=`<div class="kpis"><div class="box kpi"><b>약 8조 원</b><span>HMG 
 const intro={blk:'LH 쪽 1·2·3블록은 모두 시공사가 정해졌고 2030년 말 준공이 목표입니다. SH 환승센터만 사업자가 없습니다.',trn:'트램은 거의 다 지었지만 개통이 2027년 이후로 밀렸고, 위례신사선은 아직 계획 단계입니다.',rum:'떠도는 이야기를 기사로 확인한 결과입니다.',trk:'새 소식이 나오면 바로 반영할 항목들입니다.'};
 document.getElementById('tabs').innerHTML=TABS.map(([k,v])=>`<button type="button" role="tab" id="tab-${k}" aria-controls="p-${k}" data-k="${k}">${v}</button>`).join('');
 document.getElementById('panels').innerHTML=TABS.map(([k])=>`<section role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden>`+
- (k==='map'?`<p class="note" style="margin:0">복정역 주변 공사·계획 중인 노선만 그렸습니다(이미 운행 중인 노선은 뺐어요). 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역을 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note" id="mapNote2">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. <span id="mapNote">회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</span></p>`:(k==='gantt'?`${kpis}<h2>교통·기반시설 사업 절차 (빨간 선이 오늘)</h2><div class="phlg">${Object.values(PH).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i style="background:#8a96a8;opacity:.45"></i>흐린 칸 = 예상</span></div><div class="box gantt" id="gantt2"></div><p class="note">막대 아래 칸은 거쳐야 하는 절차를 순서대로 적은 것입니다. ✓는 끝난 절차, 테두리 칸은 지금 진행 중인 절차입니다. 흐린 막대는 발표된 목표나 보통 걸리는 기간으로 어림잡은 구간이에요. 위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어갑니다.</p><h2>단지·건물 착공부터 준공까지</h2><div class="box gantt" id="gantt"></div><p class="note">분홍은 공사 기간, 노랑은 주거 단지, 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
+ (k==='map'?`<p class="note" style="margin:0">복정역 주변 공사·계획 중인 노선만 그렸습니다(이미 운행 중인 노선은 뺐어요). 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역을 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note" id="mapNote2">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. <span id="mapNote">회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</span></p>`:(k==='gantt'?`${kpis}<h2>교통·기반시설 사업 절차 (빨간 선이 오늘)</h2><div class="phlg">${Object.values(PH).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i style="background:#8a96a8;opacity:.45"></i>흐린 칸 = 예상</span></div><div class="box gantt" id="gantt2"></div><p class="note">막대 아래 칸은 거쳐야 하는 절차를 순서대로 적은 것입니다. ✓는 끝난 절차, 테두리 칸은 지금 진행 중인 절차입니다. 흐린 막대는 발표된 목표나 보통 걸리는 기간으로 어림잡은 구간이에요. 위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어갑니다.</p><h2>단지·건물 착공부터 준공까지</h2><div class="box gantt" id="gantt"></div><p class="note">주황은 공사 기간, 갈색은 주거 단지, 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
  :`<p class="note" style="margin:0">${intro[k]}</p><div class="cards">${items.filter(i=>i.g===k).map(card).join('')}</div>`))+'</section>').join('');
 let cur='map';try{const s=localStorage.getItem('bj-tab3');if(s&&TABS.some(t=>t[0]===s))cur=s}catch(e){}
 const show=k=>{cur=k;TABS.forEach(([t])=>{document.getElementById('tab-'+t).setAttribute('aria-selected',t===k);document.getElementById('p-'+t).hidden=t!==k;});try{localStorage.setItem('bj-tab3',k)}catch(e){}if(k==='gantt')draw();if(k==='map')setTimeout(initMap,0);};
