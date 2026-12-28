@@ -737,6 +737,7 @@ h2{font:700 17px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;margin:8px 0 0;colo
 .st.wait{background:var(--yel);color:var(--sf)}.st.stop{background:var(--red);color:var(--sf)}.st.plan{background:var(--gry);color:var(--sf)}.st.rumor{background:none;color:var(--red);border:1.5px solid var(--red)}.st.watch{background:none;color:var(--ink);border:1.5px solid var(--gry)}
 .card ul{margin:8px 0;padding-left:18px}.card li{margin:3px 0}
 .note{font-size:14px;color:var(--mute)}
+.planimg{overflow-x:auto;margin:10px 0 2px;border:1px solid var(--line);border-radius:6px;background:#fff}.planimg img{display:block;width:100%;min-width:620px;max-width:704px;height:auto;margin:0 auto}
 .card .note{border-top:1px solid var(--line);padding-top:8px;margin:auto 0 8px}
 .src{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px}.src a{text-decoration:none;border-bottom:1px solid currentColor}
 /* 일정표 */
@@ -867,6 +868,7 @@ const EV=[
  {m:'2027-01',k:'trn',t:'JTX 민자적격성조사 결과 발표 전망',n:'2026년 연말 또는 2027년 초로 전망. 정해진 날짜는 없음',est:1},
  {d:'2026-11-11',k:'trn',t:'남위례역 남측역사 건설공사 입찰공고 (LH)'},
  {d:'2026-12-09',k:'trn',t:'남위례역 남측역사 입찰 개찰, 평가 중'},
+ {d:'2026-10-12',k:'trn',t:'성남복정1지구 일반상업용지 2필지 입찰 마감 (LH)',n:'낙찰 여부는 확인하지 못함',s:'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008010&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062'},
  {m:'2027-01',k:'trn',t:'남위례역 남측역사 시공사 선정 예상',est:1},
  {d:'2026-12-31',k:'home',t:'복정지구 중학교 연구용역 종료 예상',n:'12월 말 예상, 정확한 날짜 미정',s:'https://claude.ai/artifact/AENhNZgn871gGwGDiKerDd',est:1},
  {m:'2027-03',k:'trn',t:'위례선 트램 안전진단 완료 목표',s:'https://www.hankookilbo.com/news/article/A2026102814120004984',est:1},
@@ -1001,13 +1003,14 @@ const legend=()=>`<div class="mlg">${[['build','공사 중','긴 점선'],['plan
 return {svg,legend,mlinks,S,LINES:LINES.filter(l=>l.k!=='run'),SITES:[],SQ,dash};
 })();
 const PH={plan:['계획·예타','#8a96a8'],bid:['사업자·시공사 선정','#7b3fbf'],env:['설계·환경평가·인허가','#e08a1e'],build:['공사','#1d9e5a'],test:['시운전·안전점검','#1b9aaa']};
+const PLAN=`<article class="box card plan"><div><span class="st plan">토지이용계획</span></div><h3>성남복정1지구 상업용지 (남위례역 주변)</h3><div class="planimg" tabindex="0" role="region" aria-label="토지이용계획도, 옆으로 밀어서 보기"><img src="plan.webp" width="704" height="665" alt="성남복정1지구 토지이용계획도. 상업 1-1, 1-2는 남위례역 북서쪽, 상업 2는 역 바로 북쪽, 상업 4는 역 바로 남쪽에 표시됨"></div><ul><li>강조된 곳은 상업 1-1, 1-2, 2, 4 용지. 상업 2와 4는 남위례역 바로 옆이고, 1-1과 1-2는 복정역 쪽으로 조금 떨어져 있음</li><li>LH가 2026년 9월 21일 일반상업용지 2필지를 다시 공급 공고: 복정동 12-1 (5,067㎡, 예정가 1,043억 8,020만 원), 14-1 (1,877㎡, 예정가 317억 2,130만 원)</li><li>입찰은 10월 12일에 마감. 낙찰 여부는 확인하지 못함</li></ul><p class="note">공유받은 그림이라 출처와 기준일을 알 수 없어요. 공고의 두 필지가 그림의 몇 번 상업용지인지도 확인하지 못했습니다. 그림에는 B2가 공공지원 민간임대로 적혀 있는데, 2026년 11월 국토부 자료에는 공공분양 735호로 나와 지금 계획과 다른 부분이 있을 수 있어요.</p><div class="src">출처: <span>토지이용계획도 (공유받은 그림)</span><a href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008010&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062" target="_blank" rel="noopener">LH 재공급 공고 2026.9.21</a></div></article>`;
 const TABS=[['map','노선도'],['blk','블록별'],['trn','교통·호재'],['rum','소문 확인'],['trk','추적 중'],['gantt','전체 일정표']];
 const kpis=`<div class="kpis"><div class="box kpi"><b>약 8조 원</b><span>HMG 퓨처 콤플렉스 총사업비</span></div><div class="box kpi"><b>1,393실</b><span>3블록 오피스텔</span></div><div class="box kpi"><b>97%</b><span>위례선 트램 공정률</span></div><div class="box kpi"><b>약 3,300명</b><span>포스코 글로벌센터 상시 근무</span></div></div>`;
 const intro={blk:'LH 쪽 1·2·3블록은 모두 시공사가 정해졌고 2030년 말 준공이 목표입니다. SH 환승센터만 사업자가 없습니다.',trn:'트램은 거의 다 지었지만 개통이 2027년 이후로 밀렸고, 위례신사선은 아직 계획 단계입니다.',rum:'떠도는 이야기를 기사로 확인한 결과입니다.',trk:'새 소식이 나오면 바로 반영할 항목들입니다.'};
 document.getElementById('tabs').innerHTML=TABS.map(([k,v])=>`<button type="button" role="tab" id="tab-${k}" aria-controls="p-${k}" data-k="${k}">${v}</button>`).join('');
 document.getElementById('panels').innerHTML=TABS.map(([k])=>`<section role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden>`+
  (k==='map'?`<p class="note" style="margin:0">복정역 주변 공사·계획 중인 노선만 그렸습니다(이미 운행 중인 노선은 뺐어요). 실제 위치 기준이에요. 끌어서 움직이고, 휠이나 두 손가락으로 확대할 수 있어요. 아래 칸으로 노선을 끄고 켤 수 있어요.</p><div class="box mapbox"><div id="lmap" role="region" aria-label="복정역 주변 철도 지도. 드래그로 이동, 두 손가락이나 휠로 확대"></div></div><div class="box mpick" id="mPick" aria-live="polite">노선을 누르면 그 노선의 일정이, 역을 누르면 네이버·카카오 지도 버튼이 여기 나와요.</div>${MAP.legend()}<p class="note" id="mapNote2">위례과천선은 현재 계획상 복정역에 서지 않습니다(종점 문정 법조타운). 노선을 누르면 일정이 나옵니다. GTX-D, 판교~오포선 등 광주 방면 계획 노선은 이 지도 범위 밖이라 뺐습니다. <span id="mapNote">회색 선은 구·동 경계입니다(통계청 2018). 도로·건물 배경은 이 페이지에서 불러올 수 없어 넣지 못했습니다. 운행 노선은 역 좌표를 이은 것이고, 공사·계획 노선 경로와 신설역 위치는 공개 자료를 보고 대략 그린 것입니다. 역이나 분홍 번호를 누르면 네이버·카카오 지도로 열 수 있어요.</span></p>`:(k==='gantt'?`${kpis}<h2>교통·기반시설 사업 절차 (빨간 선이 오늘)</h2><div class="phlg">${Object.values(PH).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i style="background:#8a96a8;opacity:.45"></i>흐린 칸 = 예상</span></div><div class="box gantt" id="gantt2"></div><p class="note">막대 아래 칸은 거쳐야 하는 절차를 순서대로 적은 것입니다. ✓는 끝난 절차, 테두리 칸은 지금 진행 중인 절차입니다. 흐린 막대는 발표된 목표나 보통 걸리는 기간으로 어림잡은 구간이에요. 위례과천선은 2034년 개통 목표라 오른쪽 끝을 넘어갑니다.</p><h2>단지·건물 착공부터 준공까지</h2><div class="box gantt" id="gantt"></div><p class="note">주황은 공사 기간, 갈색은 주거 단지, 점선은 일정이 확정되지 않은 구간입니다. 3블록 준공 시점은 기사에서 확인하지 못해 점선으로 그렸습니다.</p>`
- :`<p class="note" style="margin:0">${intro[k]}</p><div class="cards">${items.filter(i=>i.g===k).map(card).join('')}</div>`))+'</section>').join('');
+ :`<p class="note" style="margin:0">${intro[k]}</p><div class="cards">${items.filter(i=>i.g===k).map(card).join('')}</div>${k==='blk'?PLAN:''}`))+'</section>').join('');
 let cur='map';try{const s=localStorage.getItem('bj-tab3');if(s&&TABS.some(t=>t[0]===s))cur=s}catch(e){}
 const show=k=>{cur=k;TABS.forEach(([t])=>{document.getElementById('tab-'+t).setAttribute('aria-selected',t===k);document.getElementById('p-'+t).hidden=t!==k;});try{localStorage.setItem('bj-tab3',k)}catch(e){}if(k==='gantt')draw();if(k==='map')setTimeout(initMap,0);};
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k);});
